@@ -14,6 +14,7 @@ import { N8N_BASE, devUrl, isDevMode } from './core/n8n.js';
 import { detectModuleFolder,
          escapeHtml }                from './core/utils.js';
 import { sanitizeActorDataDnd5e }    from './sanitizer.js';
+import { automateDocumentData }   from './core/automation/effects-foundry.js';
 
 const MODULE_FOLDER = detectModuleFolder('DnD5eNpcMaker');
 const NPC_ENDPOINT  = `${N8N_BASE}/webhook/dnd5e-npc-builder`;
@@ -122,6 +123,7 @@ export class Dnd5eNpcAdapter extends SystemAdapter {
     }
 
     sanitizeActorDataDnd5e(actorData);
+    await automateDocumentData(actorData, { kind: 'actor' });
 
     const tokenName = actorData.name;
     const tokenImg  = actorData.img || 'icons/svg/mystery-man.svg';
@@ -272,6 +274,8 @@ export class Dnd5eNpcAdapter extends SystemAdapter {
       }
 
       sanitizeActorDataDnd5e(actorData);
+      await automateDocumentData(actorData, { kind: 'actor' });
+    await automateDocumentData(actorData, { kind: 'actor' });
 
       try {
         const blankSchema = foundry.utils.deepClone(game.system.model?.Actor?.npc ?? {});
