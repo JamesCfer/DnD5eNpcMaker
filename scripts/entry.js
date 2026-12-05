@@ -9,6 +9,9 @@ import { registerSidebar }      from './core/sidebar.js';
 import { startHeartbeat }       from './core/heartbeat.js';
 import { Storage }              from './core/storage.js';
 import { Dnd5eNpcAdapter }      from './adapter.js';
+import { registerNativeAuras } from './core/native-auras.js';
+
+registerNativeAuras();
 
 const adapter   = new Dnd5eNpcAdapter();
 const MODULE_ID = adapter.module.id;
